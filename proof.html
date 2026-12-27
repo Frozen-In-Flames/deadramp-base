@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeadRamp Base: proof surface</title>
+<style>
+  body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+         max-width: 52rem; margin: 2rem auto; padding: 0 1rem;
+         line-height: 1.55; background: #10141c; color: #d8dee9; }
+  h1, h2 { font-family: system-ui, sans-serif; }
+  code, pre { background: #1a2130; }
+  pre { padding: 0.75rem 1rem; overflow-x: auto; }
+  a { color: #8ab4f8; }
+  .unverified { border-left: 3px solid #d08770; padding-left: 1rem; }
+  .verified { border-left: 3px solid #a3be8c; padding-left: 1rem; }
+</style>
+</head>
+<body>
+<h1>DeadRamp Base: proof surface</h1>
+<p>Technical record of what was checked, how, and what was not checked.
+No claim on this page goes beyond the checks named under it.
+Last run: Dec 27, 2026, against v0.6.0 plus this page.
+Markdown version: <a href="docs/PROOF.md">docs/PROOF.md</a>.
+Environment: <a href="./">DeadRamp Base</a>.</p>
+
+<h2>Verified Dec 27, 2026</h2>
+<div class="verified">
+<pre>node tools/test-export.js      # 100 PASS, exit 0, "ALL TESTS PASSED"
+node tools/ci-static-check.js  # 7 PASS, exit 0, "ALL STATIC CHECKS PASSED"
+curl -sI https://frozen-in-flames.github.io/deadramp-base/   # HTTP 200</pre>
+<ul>
+<li>Catalog fidelity against the DeadRamp registry: 781 offerings,
+674 vendors, 81 districts; every offering field verbatim
+(0 mismatched fields); re-export byte-identical.</li>
+<li>Negative controls: one mutated spec field changes exactly one
+room field; one mutated offering field changes exactly one vendor
+entry; absent union/platform sources produce zero merges, not
+fabricated ones.</li>
+<li>781 rooms traced to source spec entries; 101 build records;
+854 manifest entries match source files by size and SHA-256;
+build test counts match an independent recount (16,969).</li>
+<li>Brand palettes: 600 researched, 74 on the neutral federal
+finish, no dead seeds, no invented brand colours.</li>
+<li>Static load: catalog parses with stated counts, index.html
+references js/main.js, js/main.js parses.</li>
+<li>The GitHub Pages URL answered HTTP 200 on Dec 27, 2026. That
+establishes the page is served; it does not by itself establish
+in-browser rendering on that date.</li>
+</ul>
+</div>
+
+<h2>Verified earlier, recorded in this repository</h2>
+<p>Not re-run on Dec 27, 2026. Records are in <code>verify/</code>
+(screenshots and results JSON) and the release notes: headless
+Chrome runs Nov 14-16, 2026 with zero JavaScript errors, interior
+round trips, pixel checks, and a movement smoke test; launch, walk,
+platform, accessibility, and XR suites with results in
+<code>verify/results-*.json</code>. The XR suite is a headless
+check, not an on-device session.</p>
+
+<h2>Unverified</h2>
+<div class="unverified">
+<ul>
+<li>On-device WebXR: no Quest 2 (or other headset) session check is
+recorded. It is the one open on-device verification named in
+docs/BASE-PLAN.md; the Quest 2 pass and iPhone VoiceOver check are
+recorded in release-notes-v0.5.0.md as still to be run by the owner.</li>
+<li>Device frame rates and load times: headless software-rendering
+numbers are not representative of device performance and are not
+claimed.</li>
+<li>Catalog currency: the catalog is a snapshot of the DeadRamp
+registry at export time. Fidelity to that snapshot is tested;
+fidelity to the live FedRAMP Marketplace on any later date is not.</li>
+<li>Phase 5 (guided tours, multiplayer walkthroughs): planned,
+optional, not built.</li>
+<li>FedRAMP authorization: not claimed. Clean-room model built from
+public Marketplace information, not affiliated with or endorsed by
+any vendor modeled in it. See docs/NIST-CONFORMANCE.md for the
+control matrix and its stated limits.</li>
+</ul>
+</div>
+
+<h2>Reproduce</h2>
+<pre>git clone https://github.com/Frozen-In-Flames/deadramp-base
+git clone https://github.com/Frozen-In-Flames/deadramp ~/workspace/deadramp
+cd deadramp-base
+node tools/test-export.js
+node tools/ci-static-check.js
+python3 -m http.server 8000   # then open http://localhost:8000/</pre>
+<p>The exporter test reads the DeadRamp registry from
+<code>~/workspace/deadramp</code> (the same layout CI uses).</p>
+</body>
+</html>

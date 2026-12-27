@@ -31,6 +31,7 @@ it is not the brand product.
 ## Live demonstration
 
 - [DeadRamp Base](https://frozen-in-flames.github.io/deadramp-base/): the full environment, running in the browser, on desktop, mobile, and WebXR headsets.
+- [Proof surface](https://frozen-in-flames.github.io/deadramp-base/proof.html) ([docs/PROOF.md](docs/PROOF.md)): what was checked, the commands and counts, and what is unverified, stated plainly.
 
 ## Phase status
 
@@ -156,10 +157,9 @@ accent) and a source marker:
 
 - researched: the vendor's brand colours are unambiguous public
   knowledge, seeded by exact registry vendor string in
-  tools/export-catalog.js. 77 vendors are seeded today (the
-  hyperscalers and large primes among them).
+  tools/export-catalog.js. 600 vendors are seeded today.
 - default: the neutral federal finish (limestone, granite, bronze).
-  597 vendors wear it today. A default is honest, not a gap to hide:
+  74 vendors wear it today. A default is honest, not a gap to hide:
   no colour is ever presented as a vendor's brand unless it was
   researched. Info cards say which case applies, in plain language.
 
