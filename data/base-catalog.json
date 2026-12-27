@@ -1,6 +1,11 @@
 {
  "meta": {
   "snapshotOf": "forks.json",
+  "currency": {
+   "sourceFile": "forks.json",
+   "sourceEntries": 781,
+   "sourceSnapshotDate": "2026-10-25"
+  },
   "layoutVersion": 1,
   "offerings": 781,
   "vendors": 674,

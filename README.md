@@ -165,11 +165,22 @@ accent) and a source marker:
 
 ## Regenerate and test
 
-The catalog is a snapshot, regenerated from the DeadRamp repo:
+The catalog is a snapshot, regenerated from the DeadRamp repo. Its
+currency is explicit, not implied: `meta.currency` in
+data/base-catalog.json records the source registry snapshot date
+(2026-10-25 for the current 781-offering snapshot), and
+tools/catalog-currency.js reports its age and whether it predates
+a caller-supplied FedRAMP Marketplace "data last updated" date
+(2026-12-23, observed on fedramp.gov/marketplace/products/ on
+Dec 27, 2026: the snapshot is 59 days behind it and reads STALE).
+Fidelity to the snapshot is tested; fidelity to the live
+Marketplace requires a re-harvest and is not claimed.
 
 ```sh
 node tools/export-catalog.js     # writes data/base-catalog.json
 node tools/test-export.js        # fidelity tests (the equivalence proof)
+node tools/catalog-currency.js --marketplace-updated 2026-12-23
+                                 # snapshot age vs Marketplace update date
 node verify/verify.js            # headless browser verification + screenshots
 ```
 

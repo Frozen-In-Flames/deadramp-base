@@ -2969,6 +2969,19 @@ function main() {
   const catalog = {
     meta: {
       snapshotOf: 'forks.json',
+      // Catalog currency: when the source registry snapshot was
+      // taken. Derived from the forks.json file date (override
+      // with --snapshot-date YYYY-MM-DD after a re-harvest) so
+      // re-export of the same snapshot stays byte-identical and
+      // staleness is measurable instead of implied. This dates
+      // the snapshot; it does not claim the live FedRAMP
+      // Marketplace matches it. See tools/catalog-currency.js.
+      currency: {
+        sourceFile: 'forks.json',
+        sourceEntries: offerings.length,
+        sourceSnapshotDate: arg('snapshot-date',
+          fs.statSync(FORKS).mtime.toISOString().slice(0, 10)),
+      },
       layoutVersion: LAYOUT.version,
       offerings: offerings.length,
       vendors: vendors.length,

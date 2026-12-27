@@ -13,7 +13,8 @@ Commands run from the repository root, Node v24.22.1:
 
 ```sh
 node tools/test-export.js      # 100 PASS, exit 0, "ALL TESTS PASSED"
-node tools/ci-static-check.js  # 7 PASS, exit 0, "ALL STATIC CHECKS PASSED"
+node tools/ci-static-check.js  # 9 PASS, exit 0, "ALL STATIC CHECKS PASSED"
+node tools/catalog-currency.js --as-of 2026-12-27 --marketplace-updated 2026-12-23  # 8 PASS, reports STALE
 curl -sI https://frozen-in-flames.github.io/deadramp-base/   # HTTP 200
 ```
 
@@ -65,9 +66,15 @@ These were not re-run on Dec 27, 2026. The records are in `verify/`
 - Device frame rates and load times: headless software-rendering
   numbers are recorded in the README as not representative of device
   performance and are not claimed.
-- Catalog currency: the catalog is a snapshot of the DeadRamp
-  registry at export time. Fidelity to that snapshot is tested;
-  fidelity to the live FedRAMP Marketplace on any later date is not.
+- Catalog currency: STALE, labeled. `meta.currency` dates the
+  source registry snapshot 2026-10-25 (781 offerings, 674 vendors,
+  81 districts). FedRAMP's products page stated "Marketplace data
+  last updated Wed Dec 23, 2026" when checked Dec 27, 2026, so the
+  snapshot is 59 days behind the Marketplace and 63 days old.
+  tools/catalog-currency.js reports this (8 checks pass; --strict
+  exits 1 while stale). Fidelity to the snapshot is tested;
+  fidelity to the live Marketplace is not claimed and requires a
+  re-harvest of the registry, which was not done in this check.
 - Phase 5 (guided tours, multiplayer walkthroughs): planned,
   optional, not built.
 - FedRAMP authorization: not claimed. This is a clean-room model

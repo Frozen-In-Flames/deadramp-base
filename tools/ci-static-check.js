@@ -17,6 +17,8 @@ check('catalog parses and states its offering count', Number.isInteger(cat.meta.
 check('catalog vendors array matches stated count', Array.isArray(cat.vendors) && cat.vendors.length === cat.meta.vendors, `vendors=${(cat.vendors || []).length}`);
 check('catalog districts array matches stated count', Array.isArray(cat.districts) && cat.districts.length === cat.meta.districts, `districts=${(cat.districts || []).length}`);
 check('catalog rooms equal stated offerings', cat.meta.rooms === cat.meta.offerings);
+check('catalog currency metadata present', !!(cat.meta.currency && cat.meta.currency.sourceSnapshotDate), `snapshot=${cat.meta.currency && cat.meta.currency.sourceSnapshotDate}`);
+check('catalog currency entries match offerings', !!cat.meta.currency && cat.meta.currency.sourceEntries === cat.meta.offerings);
 const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
 check('index.html references the application script', html.includes('./js/main.js'));
 for (const m of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) {

@@ -27,7 +27,11 @@ function check(name, cond, detail) {
   else { failures++; console.log(`FAIL ${name}${detail ? ' (' + detail + ')' : ''}`); }
 }
 function runExporter(forksPath, outPath, groupsPath) {
-  execFileSync('node', [EXPORTER, '--forks', forksPath, '--groups', groupsPath || GROUPS, '--out', outPath], { stdio: 'pipe' });
+  // Pin the currency snapshot date to the real registry's date so
+  // mutated copies in tmp do not change meta by their file date;
+  // the mutation control then tests content, not timestamps.
+  const snapDate = fs.statSync(FORKS).mtime.toISOString().slice(0, 10);
+  execFileSync('node', [EXPORTER, '--forks', forksPath, '--groups', groupsPath || GROUPS, '--out', outPath, '--snapshot-date', snapDate], { stdio: 'pipe' });
   return fs.readFileSync(outPath, 'utf8');
 }
 
